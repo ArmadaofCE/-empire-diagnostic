@@ -57,6 +57,7 @@ h3{font:600 17px/1.4 var(--body);color:var(--ink)}
 .back{border:0;background:none;padding:10px 14px 10px 0;font:500 16px/1.4 var(--body);color:var(--ink2);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .bar{height:4px;border-radius:2px;background:var(--line);margin-bottom:36px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--grn);transform-origin:left;transition:transform .25s var(--ease)}
+.pl{color:inherit}
 .opts{display:grid;gap:12px;margin-top:28px}
 .opt{width:100%;text-align:left;padding:19px 20px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:500 17px/1.4 var(--body);color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .opt.was{border-color:var(--ink)}
@@ -133,10 +134,11 @@ Conversion:["Leads go cold after the call.","Follow up with every lead until you
 Revenue:["You can't see your profit on each sale.","Work out what you kept from your last five sales."],
 Expansion:["Clients finish with no clear next step.","Decide what you'll offer clients the day they finish."],
 Fulfillment:["Too much of the work runs through you.","Write down one step you repeat every week, and hand it off."],
+Admin:["Admin and fixing problems eat your week.","Write down the task that eats the most time, and hand it off."],
 Retention:["You catch client problems too late.","Check in with every client once a week."],
 none:["You can't see your numbers yet.","Track four numbers every week: calls, sales, profit and cash."],
 strong:["Nothing looks badly stuck.","Book the free call if you want a second look."]};
-const SYS={content:'How you get noticed',revenue:'How well you know and keep your profit',audience:'How leads turn into sales',team:'How much runs without you',intelligence:'How you use your numbers',ceo:'How steady your weekly routine is'};
+const SYS={content:'How you get noticed',revenue:'How well you know and keep your profit',audience:'How leads turn into sales',team:'How much runs without you',intelligence:'How you use your numbers',ceo:'How early you catch problems'};
 const app=document.getElementById('app'),esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const track=(n,d)=>{if(typeof gtag!=='undefined')gtag('event',n,d)};
 let ans=[],uD={raw:{}},at=0,busy=false,sentFor='';
@@ -199,7 +201,7 @@ view(`<div class="top"><button class="back" id="bk">Back</button><span class="no
 <form id="nf" novalidate><label for="f-name">First name</label><input id="f-name" autocomplete="given-name" value="${esc(uD.name||'')}">
 <label for="f-email">Email</label><input id="f-email" type="email" inputmode="email" autocomplete="email" value="${esc(uD.email||'')}">
 <p class="err" id="er" role="alert"></p><button class="btn">Show me where I'm stuck</button></form>
-<p class="note" style="margin-top:14px">You'll also get six short emails. Unsubscribe anytime.</p>`);
+<p class="note" style="margin-top:14px">You'll also get six short emails. Unsubscribe anytime. <a class="pl" href="https://docs.google.com/document/d/1ofM1cxRg7RAj0VKEhjkhm_0-xD7CFv-R504mSrHFyvQ/preview" target="_blank" rel="noopener">Privacy policy</a></p>`);
 document.getElementById('bk').onclick=()=>{at=TOTAL-1;ask()};
 document.getElementById('nf').onsubmit=e=>{e.preventDefault();
 const n=document.getElementById('f-name'),m=document.getElementById('f-email'),er=document.getElementById('er'),v=m.value.trim();
@@ -276,12 +278,14 @@ const cs={},cc={};Q.forEach((q,i)=>{cs[q.c]=(cs[q.c]||0)+ans[i].s;cc[q.c]=(cc[q.
 const fs={};Object.keys(cs).forEach(k=>fs[k]=Math.round(cs[k]/cc[k]));
 const ov=Math.round(Object.values(fs).reduce((a,b)=>a+b,0)/6),ph=gP(ov),so=Object.entries(fs).sort((a,b)=>a[1]-b[1]),w=so[0];
 const pl=N[w[0]],sl=N[so[1][0]],strong=w[1]>65,sc={};QN.forEach((n,i)=>{if(n)sc[n]=ans[i].s});
+/* two questions score the team system: who does the work, and admin hours. The lower one is the message. */
+const admin=ans[7].s<ans[6].s;sc.Fulfillment=Math.min(ans[6].s,ans[7].s);
 const hit=strong?null:(QN.map((n,i)=>n&&Q[i].c===w[0]?[n,ans[i].s]:null).filter(Boolean).sort((a,b)=>a[1]-b[1])[0]||[null])[0];
-const say=SAY[strong?'strong':!hit?'none':hit==='Nurture'&&ans[2].s===10?'Nurture0':hit];
+const say=SAY[strong?'strong':!hit?'none':hit==='Nurture'&&ans[2].s===10?'Nurture0':hit==='Fulfillment'&&admin?'Admin':hit];
 const ch=CH.find(c=>c[1].some(s=>s[0]===hit))||CH[0];
 /* lost sales = booked calls x (next show rate - show rate now) x 1 in 4 buying */
-const sr={30:[.45,.65],70:[.65,.8]}[ans[2].s],lost=sr&&hit==='Nurture'?Math.round(+uD.raw.calls*(sr[1]-sr[0])*.25):0,hrs={10:30,30:20,60:10,95:0}[ans[7].s];
-const early=uD.rev==='under-20k',lab=k=>X.find(x=>x[0]===k)[2].find(o=>o[0]===uD.raw[k])[1];
+const sr={30:[.45,.65],70:[.65,.8]}[ans[2].s],raw=sr&&hit==='Nurture'?+uD.raw.calls*(sr[1]-sr[0])*.25:0,lost=raw>=1?Math.round(raw):0,hrs=ans[7].s<95;
+const early=uD.rev==='under-20k'||uD.rev==='20-40k',lab=k=>X.find(x=>x[0]===k)[2].find(o=>o[0]===uD.raw[k])[1];
 
 const key=JSON.stringify([uD,ans]);
 if(key!==sentFor){sentFor=key;
@@ -297,19 +301,19 @@ submitLead(a,uD.email,uD.name,tags)}
 const RATE=v=>v<=40?'Needs a full build':v<=65?'Needs repair':v<=85?'Needs a tune-up':'Strong',
 PH={'OPERATOR EMBEDDED':['Operator Embedded','The business leans on you for almost everything.'],'GROWTH BOTTLENECK':['Growth Bottleneck',"The business works, but its systems haven't caught up."],'SYSTEM FRACTURES':['System Fractures','Mostly working, with one or two weak spots.'],'OPTIMIZATION READY':['Optimization Ready','Your systems are strong. What is left is fine-tuning.']}[ph.l],
 meter=v=>`<div class="meter" style="--c:${col(v)}"><i style="width:${v}%"></i></div>`;
-const url=k=>esc(getCalendlyUrl(uD.name,uD.email,ov,pl,k)),col=v=>v==null?'#c3cbc6':v<=40?'var(--red)':v<=65?'#d98d0b':'var(--grn)';
+const url=k=>esc(getCalendlyUrl(uD.name,uD.email,ov,pl,k)),col=v=>v==null?'#d9dedb':v<=40?'var(--red)':v<=65?'#d98d0b':v<=85?'#5b7f9e':'var(--grn)';
 view(`<p>${esc(uD.name)}, ${strong?"here's your answer.":'look here first.'}</p><h1 tabindex="-1" style="margin-top:8px">${say[0]}</h1>
-<div class="chain">${chainSvg(ch[1],hit,strong)}${ch[1].map(([n,l])=>`<p class="${n===hit?'hit':''}">${l}${n===hit?"<small>This is where you're likely stuck</small>":''}</p>`).join('')}</div>
-<div class="score"><h3>Your Empire Operating Score</h3><b>${ov}<small> out of 100</small></b>${meter(ov)}<h3>${PH[0]}</h3><p>${PH[1]}</p></div>
+<div class="chain">${chainSvg(ch[1],hit,strong&&ov>85)}${ch[1].map(([n,l])=>`<p class="${n===hit?'hit':''}">${l}${n===hit?"<small>This is where you're likely stuck</small>":''}</p>`).join('')}</div>
+<div class="score"><h3>Your Empire Operating Score</h3><b>${ov}<small> out of 100</small></b>${meter(ov)}<h3>${PH[0]}</h3><p>${ov>85&&!strong?'Most of your systems are strong. One is holding you back.':PH[1]}</p></div>
 <div class="do"><h3>${strong?'Next step':'Do this first'}</h3><p>${say[1]}</p></div>
-${lost>=1?`<div class="cost"><h3>What no-shows may cost you</h3><b>About ${lost} ${lost===1?'sale':'sales'} a month</b><p class="note">A rough estimate. It compares ${Math.round(sr[1]*100)}% of calls showing up with ${Math.round(sr[0]*100)}%, if 1 in 4 people buy.</p></div>`:hrs?`<div class="cost"><h3>What it takes from you</h3><b>${hrs}+ hours a week</b><p class="note">That's the time you said goes to admin and fixing problems.</p></div>`:''}
+${lost>=1?`<div class="cost"><h3>What no-shows may cost you</h3><b>About ${lost} ${lost===1?'sale':'sales'} a month</b><p class="note">A rough estimate. It compares ${Math.round(sr[1]*100)}% of calls showing up with ${Math.round(sr[0]*100)}%, if 1 in 4 people buy.</p></div>`:hrs?`<div class="cost"><h3>Time you lose to admin and fixing problems</h3><b>${Q[7].o[ans[7].oi].t} hours a week</b><p class="note">That's from your own answer.</p></div>`:''}
 <a class="btn" id="call" href="${url('discovery')}" target="_blank" rel="noopener">Book a free 20-minute call</a>
-<p class="note" style="margin-top:12px;text-align:center">We'll check if this is the real problem.</p>
+<p class="note" style="margin-top:12px;text-align:center">${strong?"We'll look for anything this missed.":"We'll check if this is the real problem."}</p>
 <div class="more">${early?'':`<details><summary>Want the exact answer? See the Diagnostic</summary><div><p>It's $1,497. We spend 75 minutes on your real numbers, find the top two things holding you back, and put a dollar figure on each. You get a written plan within 48 hours.</p><p>If we don't find at least $5,000 a month in profit you could get back, you get a full refund. You just send your numbers 24 hours ahead and complete the session.</p><a class="btn alt" id="diag" style="margin-top:18px" href="${url('diagnostic')}" target="_blank" rel="noopener">Book the Diagnostic</a>
 <p class="note" style="margin-top:16px">Want help fixing it after? The Program is $7,497, and your $1,497 counts toward it for 14 days.</p></div></details>`}
 <details><summary>See your six system scores</summary><div><ul class="sys">${Object.entries(fs).map(([k,v])=>`<li><div><span>${N[k]}</span><span>${v}</span></div>${meter(v)}<p class="note">${SYS[k]}. ${RATE(v)}.</p></li>`).join('')}</ul></div></details>
-<details><summary>See your whole business</summary><div><p class="note">Red is weak, yellow is shaky, green is strong. Gray wasn't asked.</p><div class="two">${CH.map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(([n,p])=>`<li style="--c:${col(sc[n])}">${p}</li>`).join('')}</ul></div>`).join('')}</div></div></details></div>
-<p style="margin-top:22px"><button class="back" id="re">Change my answers</button></p>`);
+<details><summary>See your whole business</summary><div><p class="note">Red is weak, yellow is shaky, blue is good, green is strong. Gray wasn't asked. We flag the weak spot in your lowest-scoring system first.</p><div class="two">${CH.map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(([n,p])=>`<li style="--c:${col(sc[n])}">${p}</li>`).join('')}</ul></div>`).join('')}</div></div></details></div>
+<p style="margin-top:22px"><button class="back" id="re">Change my answers</button></p><p class="note"><a class="pl" href="https://docs.google.com/document/d/1ofM1cxRg7RAj0VKEhjkhm_0-xD7CFv-R504mSrHFyvQ/preview" target="_blank" rel="noopener">Privacy policy</a></p>`);
 document.getElementById('call').onclick=()=>track('discovery_call_clicked',{event_category:'conversion',overall_score:ov});
 const d=document.getElementById('diag');if(d)d.onclick=()=>track('diagnostic_session_clicked',{event_category:'conversion',overall_score:ov});
 document.getElementById('re').onclick=()=>{at=0;ask()}}
