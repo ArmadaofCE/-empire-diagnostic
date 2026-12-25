@@ -85,6 +85,11 @@ input{width:100%;padding:16px;border:1.5px solid #8a958f;border-radius:12px;back
 .do p{font-size:19px;line-height:1.45;color:var(--ink)}
 .cost{margin-bottom:32px}
 .cost b{display:block;font:400 34px/1.15 var(--serif);color:var(--ink);margin:2px 0 6px}
+.score{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;margin-bottom:30px}
+.score b{display:block;font:400 64px/1 var(--serif);color:var(--ink);margin:8px 0 14px}.score b small{font-size:26px;color:var(--ink3)}
+.meter{height:6px;border-radius:3px;background:var(--line);margin-bottom:14px;overflow:hidden}.meter i{display:block;height:100%;border-radius:3px;background:var(--c)}
+.sys{list-style:none;margin:0 0 26px}.sys li{padding:12px 0;border-top:1px solid var(--line)}.sys li:first-child{border-top:0;padding-top:0}
+.sys li>div:first-child{display:flex;justify-content:space-between;gap:12px;font-weight:500;color:var(--ink)}.sys .meter{margin:8px 0 6px}
 .more{margin-top:44px}
 details{border-top:1px solid var(--line)}
 details:last-of-type{border-bottom:1px solid var(--line)}
@@ -131,6 +136,7 @@ Fulfillment:["Too much of the work runs through you.","Write down one step you r
 Retention:["You catch client problems too late.","Check in with every client once a week."],
 none:["You can't see your numbers yet.","Track four numbers every week: calls, sales, profit and cash."],
 strong:["Nothing looks badly stuck.","Book the free call if you want a second look."]};
+const SYS={content:'How you get noticed',revenue:'How well you know and keep your profit',audience:'How leads turn into sales',team:'How much runs without you',intelligence:'How you use your numbers',ceo:'How steady your weekly routine is'};
 const app=document.getElementById('app'),esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const track=(n,d)=>{if(typeof gtag!=='undefined')gtag('event',n,d)};
 let ans=[],uD={raw:{}},at=0,busy=false,sentFor='';
@@ -288,16 +294,21 @@ const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-'),tags=[ph.l.toLowerCase(
 if(src.channel)tags.push('src-'+slug(src.channel));if(src.campaign)tags.push('camp-'+slug(src.campaign));
 submitLead(a,uD.email,uD.name,tags)}
 
+const RATE=v=>v<=40?'Needs a full build':v<=65?'Needs repair':v<=85?'Needs a tune-up':'Strong',
+PH={'OPERATOR EMBEDDED':['Operator Embedded','The business leans on you for almost everything.'],'GROWTH BOTTLENECK':['Growth Bottleneck',"The business works, but its systems haven't caught up."],'SYSTEM FRACTURES':['System Fractures','Mostly working, with one or two weak spots.'],'OPTIMIZATION READY':['Optimization Ready','Your systems are strong. What is left is fine-tuning.']}[ph.l],
+meter=v=>`<div class="meter" style="--c:${col(v)}"><i style="width:${v}%"></i></div>`;
 const url=k=>esc(getCalendlyUrl(uD.name,uD.email,ov,pl,k)),col=v=>v==null?'#c3cbc6':v<=40?'var(--red)':v<=65?'#d98d0b':'var(--grn)';
 view(`<p>${esc(uD.name)}, ${strong?"here's your answer.":'look here first.'}</p><h1 tabindex="-1" style="margin-top:8px">${say[0]}</h1>
 <div class="chain">${chainSvg(ch[1],hit,strong)}${ch[1].map(([n,l])=>`<p class="${n===hit?'hit':''}">${l}${n===hit?"<small>This is where you're likely stuck</small>":''}</p>`).join('')}</div>
+<div class="score"><h3>Your Empire Operating Score</h3><b>${ov}<small> out of 100</small></b>${meter(ov)}<h3>${PH[0]}</h3><p>${PH[1]}</p></div>
 <div class="do"><h3>${strong?'Next step':'Do this first'}</h3><p>${say[1]}</p></div>
 ${lost>=1?`<div class="cost"><h3>What no-shows may cost you</h3><b>About ${lost} ${lost===1?'sale':'sales'} a month</b><p class="note">A rough estimate. It compares ${Math.round(sr[1]*100)}% of calls showing up with ${Math.round(sr[0]*100)}%, if 1 in 4 people buy.</p></div>`:hrs?`<div class="cost"><h3>What it takes from you</h3><b>${hrs}+ hours a week</b><p class="note">That's the time you said goes to admin and fixing problems.</p></div>`:''}
 <a class="btn" id="call" href="${url('discovery')}" target="_blank" rel="noopener">Book a free 20-minute call</a>
 <p class="note" style="margin-top:12px;text-align:center">We'll check if this is the real problem.</p>
 <div class="more">${early?'':`<details><summary>Want the exact answer? See the Diagnostic</summary><div><p>It's $1,497. We spend 75 minutes on your real numbers, find the top two things holding you back, and put a dollar figure on each. You get a written plan within 48 hours.</p><p>If we don't find at least $5,000 a month in profit you could get back, you get a full refund. You just send your numbers 24 hours ahead and complete the session.</p><a class="btn alt" id="diag" style="margin-top:18px" href="${url('diagnostic')}" target="_blank" rel="noopener">Book the Diagnostic</a>
 <p class="note" style="margin-top:16px">Want help fixing it after? The Program is $7,497, and your $1,497 counts toward it for 14 days.</p></div></details>`}
-<details><summary>See your whole business</summary><div><p class="note">Red is weak, yellow is shaky, green is strong. Gray wasn't asked.</p><div class="two">${CH.map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(([n,p])=>`<li style="--c:${col(sc[n])}">${p}</li>`).join('')}</ul></div>`).join('')}</div><p class="note" style="margin-top:16px">Overall score: ${ov} out of 100.</p></div></details></div>
+<details><summary>See your six system scores</summary><div><ul class="sys">${Object.entries(fs).map(([k,v])=>`<li><div><span>${N[k]}</span><span>${v}</span></div>${meter(v)}<p class="note">${SYS[k]}. ${RATE(v)}.</p></li>`).join('')}</ul></div></details>
+<details><summary>See your whole business</summary><div><p class="note">Red is weak, yellow is shaky, green is strong. Gray wasn't asked.</p><div class="two">${CH.map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(([n,p])=>`<li style="--c:${col(sc[n])}">${p}</li>`).join('')}</ul></div>`).join('')}</div></div></details></div>
 <p style="margin-top:22px"><button class="back" id="re">Change my answers</button></p>`);
 document.getElementById('call').onclick=()=>track('discovery_call_clicked',{event_category:'conversion',overall_score:ov});
 const d=document.getElementById('diag');if(d)d.onclick=()=>track('diagnostic_session_clicked',{event_category:'conversion',overall_score:ov});
