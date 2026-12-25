@@ -2,10 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light only">
 <meta name="supported-color-schemes" content="light">
-<title>EMPIRE — CLASSIFIED DIAGNOSTIC</title>
+<title>Find where your business is stuck | Creator Empire</title>
+<meta name="description" content="A free 3-minute diagnostic for founders who sell a high-ticket offer on calls. See the first place to look, from first lead to renewal.">
+<meta property="og:title" content="Your business isn't stuck everywhere. It's stuck in one place.">
+<meta property="og:description" content="Find it in 3 minutes. Free diagnostic for founders who sell a high-ticket offer on calls.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://creatorempirediagnostic.com/">
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K36655C2YT"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-K36655C2YT');</script>
@@ -79,7 +84,8 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
 #u-ui{position:relative;z-index:1;text-align:center;width:100%;max-width:420px;padding:0 28px}
 
 .u-lbl{font:600 8.5px/1 var(--mono);letter-spacing:6px;color:var(--ink4);text-transform:uppercase;margin-bottom:14px}
-.u-ttl{font:400 42px/1.05 var(--serif);color:var(--ink);margin-bottom:40px;letter-spacing:-.4px}
+.u-ttl{font:400 42px/1.05 var(--serif);color:var(--ink);margin-bottom:14px;letter-spacing:-.4px}
+.u-why{font:400 16px/1.5 var(--body);color:var(--ink3);max-width:280px;margin:0 auto 30px}
 .u-msg{font:400 11.5px/1.6 var(--mono);color:var(--ink4);letter-spacing:.3px;min-height:19px;transition:all .4s}
 .u-msg.g{color:var(--grn-deep)}
 .u-skip{font:500 9px/1 var(--mono);letter-spacing:2.5px;color:var(--ink5);text-transform:uppercase;margin-top:14px;opacity:0;transition:opacity .5s}
@@ -169,9 +175,9 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
 .sep .d{width:4px;height:4px;background:var(--grn);transform:rotate(45deg)}
 
 /* ═══ INPUTS ═══ */
-.inp{padding:16px 17px;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:3px;color:var(--ink);font:400 14px/1.3 var(--mono);letter-spacing:.2px;outline:none;transition:all .25s;-webkit-appearance:none;appearance:none}
+.inp{padding:16px 17px;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:3px;color:var(--ink);font:400 16px/1.3 var(--body);outline:none;transition:all .25s;-webkit-appearance:none;appearance:none}
 .inp:focus{border-color:var(--grn);background:#fff;box-shadow:0 0 0 3px var(--grn-soft)}
-.inp::placeholder{color:var(--ink4);font-size:13px}
+.inp::placeholder{color:var(--ink4)}
 select.inp{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2396a09a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
 select option{background:#fff;color:var(--ink)}
 
@@ -227,6 +233,55 @@ select option{background:#fff;color:var(--ink)}
 .opt:active{transform:translateX(4px) scale(.99)}
 @media(max-width:560px){.sbar-mid{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ═══ UX UPGRADE — chain map, fields, results ═══ */
+.h1{font:400 clamp(38px,10.5vw,54px)/1.04 var(--serif);letter-spacing:-.6px;color:var(--ink);text-wrap:balance}
+.h2{font:400 clamp(27px,7.4vw,34px)/1.15 var(--serif);letter-spacing:-.3px;color:var(--ink);text-wrap:balance}
+.h3{font:600 17px/1.35 var(--body);color:var(--ink)}
+.tx{font:400 16px/1.6 var(--body);color:var(--ink2)}
+.sm{font:400 14px/1.55 var(--body);color:var(--ink3)}
+.blk{margin-top:44px}
+.go{font:600 16px/1.2 var(--body);letter-spacing:0;text-transform:none;padding:19px 18px;display:block;text-align:center;text-decoration:none}
+.chains{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0 0}
+.chain h3{font:600 15px/1.3 var(--body);color:var(--ink);margin-bottom:12px}
+.lk{position:relative;padding:11px 12px;border:1.5px solid var(--ink5);border-radius:22px;background:#fff;font:500 15px/1.2 var(--body);color:var(--ink2);text-align:center}
+.lk+.lk{margin-top:14px}
+.lk+.lk::before{content:'';position:absolute;left:50%;top:-16px;height:15px;width:3px;margin-left:-1.5px;background:var(--ink5)}
+.lk.good{border-color:var(--grn);color:var(--grn-deep)}
+.lk.mid{border-color:var(--amb)}
+.lk.low{border-color:var(--red)}
+.lk.na{border-style:dashed;color:var(--ink4)}
+.lk.hit{background:var(--red);border-color:var(--red);color:#fff;font-weight:600;box-shadow:0 0 0 5px rgba(224,52,69,.13);animation:hit .7s var(--ease) .35s both}
+.lk.hit small{display:block;font:500 12.5px/1.3 var(--body);margin-top:3px;color:#fff}
+.lk.hit+.lk::before,.chain .lk.hit::before{background:linear-gradient(var(--red) 32%,transparent 32% 68%,var(--red) 68%)}
+@keyframes hit{from{transform:scale(.94)}60%{transform:scale(1.05)}to{transform:none}}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px}
+.key span{font:400 13px/1.4 var(--body);color:var(--ink3);display:flex;align-items:center;gap:6px}
+.key i{width:16px;height:10px;border-radius:5px;border:1.5px solid}
+.facts{list-style:none;border-top:1px solid var(--line)}
+.facts li{padding:15px 0;border-bottom:1px solid var(--line);font:400 16px/1.5 var(--body);color:var(--ink2)}
+.facts b{font-weight:600;color:var(--ink)}
+.qtop{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin-bottom:18px}
+.back{background:none;border:0;padding:12px 12px 12px 0;font:500 15px/1.2 var(--body);color:var(--ink2);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+button.opt{display:block;width:100%;text-align:left;font:400 16px/1.45 var(--body);color:var(--ink2);-webkit-appearance:none;appearance:none}
+.opt.was{border-color:var(--ink3)}
+.opt.sel{color:var(--grn-deep);font-weight:500}
+.fld{margin-top:18px}
+.fld label{display:block;font:500 15px/1.4 var(--body);color:var(--ink);margin-bottom:7px}
+.fld .inp{background-color:#fff;border-color:var(--ink5)}
+.err{display:none;margin-top:16px;font:500 15px/1.45 var(--body);color:#b81f30}
+.err.v{display:block}
+.cost{border-top:1px solid var(--line);padding:18px 0}
+.cost:last-of-type{border-bottom:1px solid var(--line)}
+.cost strong{display:block;font:400 clamp(30px,8.4vw,38px)/1.1 var(--serif);color:var(--red);margin:4px 0 8px}
+.more{border-top:1px solid var(--line)}
+.more:last-of-type{border-bottom:1px solid var(--line)}
+.more summary{cursor:pointer;padding:18px 0;font:600 16px/1.4 var(--body);color:var(--ink)}
+.more>div{padding:0 0 22px}
+.sys{display:flex;justify-content:space-between;gap:14px;padding:10px 0;font:400 15px/1.4 var(--body);color:var(--ink2);font-variant-numeric:tabular-nums}
+.back:focus-visible,.more summary:focus-visible,.fp-wrap:focus-visible,.go:focus-visible{outline:2px solid var(--grn-deep);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+.crnr,.sbar{display:none}
 </style>
 </head>
 <body>
@@ -250,12 +305,13 @@ select option{background:#fff;color:var(--ink)}
   <canvas id="u-canvas"></canvas>  <div id="u-ui">
     <div class="u-lbl">Empire Operating System</div>
     <div class="u-ttl">Classified Diagnostic</div>
+    <p class="u-why">Find the one place your business is stuck. Free, 3 minutes.</p>
     <div class="lock-row" id="dials">
       <div class="dial">—</div><div class="dial">—</div><div class="dial">—</div>
       <div class="dial">—</div><div class="dial">—</div><div class="dial">—</div>
     </div>
 
-    <div class="fp-wrap" id="fp" onclick="startAuth()">
+    <div class="fp-wrap" id="fp" role="button" tabindex="0" aria-label="Start the diagnostic" onclick="startAuth()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();startAuth()}">
       <div class="fp-circle-outer">
         <svg viewBox="0 0 112 112">
           <circle class="fp-c-trk" cx="56" cy="56" r="53" transform="rotate(-90 56 56)"/>
@@ -336,7 +392,7 @@ select option{background:#fff;color:var(--ink)}
     </div>
 
     <div class="sbar-u" id="sbar-u"></div>
-    <div class="u-msg" id="u-msg">Touch the sensor to authenticate</div>
+    <div class="u-msg" id="u-msg">Touch the fingerprint to start</div>
     <div class="u-skip" id="u-skip">Tap anywhere to expedite</div>
   </div>
 </div>
@@ -364,7 +420,6 @@ select option{background:#fff;color:var(--ink)}
 /* ═══════════ DATA (unchanged) ═══════════ */
 const C={content:{name:"Content Engine",broken:"Invisible Expert",correct:"Authority Engine",brokenDesc:"calls come in at random and stop when you stop",correctDesc:"steady visibility that brings booked calls you can track"},revenue:{name:"Revenue Intelligence",broken:"Top-Line Model",correct:"Margin Model",brokenDesc:"you know what you sold, not what you kept",correctDesc:"offers, prices, and renewals built on what each client is really worth"},audience:{name:"Acquisition System",broken:"Leaky Pipeline",correct:"Pipeline Model",brokenDesc:"booked calls don't show and leads go cold",correctDesc:"every lead tracked and followed up until it's a yes or a no"},team:{name:"Delegation Architecture",broken:"Founder-as-Business",correct:"Business Model",brokenDesc:"sales and delivery still run through you",correctDesc:"a documented process your team and AI agents help run"},intelligence:{name:"Decision Infrastructure",broken:"Gut Feel Model",correct:"Scorecard Model",brokenDesc:"no weekly numbers, so you guess at what to fix",correctDesc:"a weekly scorecard of calls, show rate, close rate, margin, and cash"},ceo:{name:"Operator Cadence",broken:"Reactive Model",correct:"Proactive Model",brokenDesc:"you find out about problems after they cost you",correctDesc:"problems flagged early and fixed at the cause"}};
 const Q=[{c:"content",q:"Where do your booked sales calls come from?",o:[{t:"Referrals or whoever happens to reach out",s:15},{t:"I post or run ads on and off",s:40},{t:"One channel brings in calls most weeks",s:70},{t:"Steady calls from channels I track",s:95}]},{c:"content",q:"Could your marketing run for two weeks without you?",o:[{t:"No — when I stop, it stops",s:10},{t:"Parts of it, but it would slow down fast",s:35},{t:"Yes — it's documented and someone else could run it",s:80},{t:"My team or an AI workflow runs it; I approve",s:100}]},{c:"audience",q:"Out of 10 booked calls, how many show up?",o:[{t:"I don't know — I don't track it",s:10},{t:"5 or fewer",s:30},{t:"6 or 7",s:70},{t:"8 or more",s:95}]},{c:"audience",q:"What happens to leads who don't buy on the call?",o:[{t:"Nothing — they go cold",s:10},{t:"I follow up when I remember",s:30},{t:"Every lead gets a few follow-ups",s:70},{t:"A tracked system follows up until it's a yes or a no",s:95}]},{c:"revenue",q:"Do you know what you keep from each sale after ads, commissions, and delivery?",o:[{t:"No — I know what I sold, not what I kept",s:15},{t:"I have a rough guess",s:35},{t:"Yes, for my main offer",s:70},{t:"Yes, for every offer, updated monthly",s:100}]},{c:"revenue",q:"What happens when a client finishes what they bought?",o:[{t:"Usually nothing — they leave",s:20},{t:"I offer something else if I think of it",s:45},{t:"There's a next offer, and some take it",s:75},{t:"There's a clear next offer, and I track who renews",s:100}]},{c:"team",q:"Who takes your sales calls and delivers the work?",o:[{t:"I do both myself",s:10},{t:"Mostly me, with some help",s:30},{t:"My team does most of it; I review everything",s:60},{t:"My team runs both from a documented process",s:95}]},{c:"team",k:"admin",q:"How many hours a week do YOU spend on admin, follow-ups, scheduling, and fixing problems?",o:[{t:"31–40+ hours — I basically am the business",s:10},{t:"21–30 hours — doing most of it myself",s:30},{t:"11–20 hours — I have help, but I'm still the bottleneck",s:60},{t:"0–10 hours — my team or systems handle it",s:95}]},{c:"intelligence",q:"Do you track your business's numbers every week?",o:[{t:"No — honestly not sure what my numbers are",s:10},{t:"I check revenue occasionally",s:30},{t:"Revenue and a few metrics, monthly",s:55},{t:"A weekly scorecard: calls, show rate, close rate, margin, cash",s:95}]},{c:"ceo",q:"When a client goes quiet or a problem hits, what happens?",o:[{t:"I find out when they leave or ask for a refund",s:10},{t:"I drop everything and firefight",s:30},{t:"Someone checks in on a set schedule",s:70},{t:"We catch it early and fix what caused it",s:95}]}];
-const BM={"under-20k":{a:38,t:62},"20-40k":{a:45,t:69},"40-60k":{a:50,t:74},"60-80k":{a:55,t:77},"80-150k":{a:62,t:83},"150k+":{a:72,t:91}};
 
 function gP(s){return s<=40?{l:"OPERATOR EMBEDDED",c:"#e03445",d:"You are the operating system. Every function runs through you. Revenue exists because you show up. Remove you for 30 days and the business stalls. This is how every founder-built business starts. The problem is you have outgrown it and the systems underneath you have not caught up."}:s<=65?{l:"GROWTH BOTTLENECK",c:"#d98d0b",d:"Revenue is working. Growth is happening. But you cannot scale because you are the bottleneck on too many decisions. Your team escalates everything to you because there are no frameworks, no SOPs, and no decision authority below you. You built something real. Now the infrastructure needs to match the revenue."}:s<=85?{l:"SYSTEM FRACTURES",c:"#38443e",d:"Most of your operations are functional. But 1-2 specific systems are significantly weaker than the rest. These fractures are the precise reason you are plateaued. Every dollar of growth pressure hits the weakest system first. Fix the fractures and the ceiling lifts."}:{l:"OPTIMIZATION READY",c:"#00b565",d:"Your operational infrastructure is strong across the board. The question is not what is broken — it is what is possible when every system runs at 95%+. At your level, small optimizations in pricing, delegation, or acquisition compound into significant revenue and time gains."}}
 function gC(s){return s<=40?"#e03445":s<=65?"#d98d0b":s<=85?"#38443e":"#00b565"}
@@ -496,94 +551,79 @@ msg.textContent=`Decrypting [${CODE.substring(0,di+1)}${'·'.repeat(CODE.length-
 di++;setTimeout(setDial,80)}},55)}
 setDial()},350)},1100)}
 
-/* ═══ INTRO — copy matches live site ═══ */
+/* ═══ TWO CHAINS — which link each question measures. Offer and support are not asked here, so they are shown as unmeasured. ═══ */
+const CH=[["Getting clients",["Impressions","Leads","Nurture","Conversion","Revenue"]],["Keeping clients",["Offer","Fulfillment","Support","Retention","Expansion"]]];
+const QN=["Leads","Impressions","Nurture","Conversion","Revenue","Expansion","Fulfillment",null,null,"Retention"];
+const HEAD={content:"You're likely stuck at getting enough good calls.",audience:"You're likely stuck between the booked call and the sale.",revenue:"You're likely stuck on what each client is worth to you.",team:"You're likely stuck because sales and delivery run through you.",intelligence:"You don't have the numbers yet to see where you're stuck.",ceo:"You're likely stuck at keeping clients."};
+const FIX={content:"More offers and closers won't help until calls come in steadily. Get one channel working and tracked first.",audience:"More leads won't help while booked calls slip away. Fix reminders, show rate and follow-up first.",revenue:"More sales won't help much if you keep too little of each one. Fix margin and your next offer first.",team:"More clients won't help while every one adds hours to your week. Write down the process and hand off one step first.",intelligence:"Any fix is a guess right now. Track calls, show rate, close rate, margin and cash every week first.",ceo:"More sales won't help while clients slip out the back. Catch quiet clients early first."};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function chains(sc,hit){return `<div class="chains">${CH.map(([h,l])=>`<div class="chain"><h3>${h}</h3>${l.map(n=>{const v=sc?sc[n]:null,c=!sc?'':n===hit?'hit':v==null?'na':v<=40?'low':v<=65?'mid':'good';return `<div class="lk ${c}">${n}${sc&&n===hit?'<small>Look here first</small>':''}</div>`}).join('')}</div>`).join('')}</div>`}
+function show(id){['s-intro','s-quiz','s-results'].forEach(k=>document.getElementById(k).style.display=k===id?'block':'none');window.scrollTo(0,0)}
+function focusHead(el){const h=el.querySelector('[tabindex="-1"]');if(h)h.focus({preventScroll:true})}
+
+/* ═══ INTRO ═══ */
 function showIntro(){
-const el=document.getElementById('s-intro');el.style.display='block';
-document.getElementById('s-quiz').style.display='none';document.getElementById('s-results').style.display='none';
-el.innerHTML=`<div style="animation:fIn .7s ease">
-<div style="text-align:center;margin-bottom:48px">
-  <div class="lux" style="margin-bottom:20px">Clearance Granted</div>
-  <div style="font:600 8.5px/1 var(--mono);letter-spacing:5px;color:var(--ink4);text-transform:uppercase;margin-bottom:18px">// Empire Operating System</div>
-  <h1 style="font:400 clamp(44px,9.5vw,62px)/1 var(--serif);color:var(--ink);letter-spacing:-.6px">Operational<br><span style="font-style:italic;color:var(--grn-deep)">Diagnostic</span></h1>
-  <div style="width:44px;height:2px;background:var(--grn);margin:22px auto"></div>
-  <p style="font-size:15px;line-height:1.7;color:var(--ink3);max-width:400px;margin:0 auto;font-weight:300">Your business isn't stuck everywhere. It's stuck in one place. This 3-minute scan shows where to look first and estimates what your time is costing you each month.</p>
-</div>
-<div class="p" style="margin-bottom:20px">${cn}
-  <div class="lb">What You'll Get</div>
-  ${["Your Empire Operating Score across six operating systems","Your likely primary and secondary constraints, from first lead to renewal","The shift that fixes each one","An estimate of what your time leak costs each month, in dollars","Where you stand against the reference points for your revenue tier"].map((t,i)=>`<div style="display:flex;align-items:flex-start;gap:13px;padding:7px 0;opacity:0;animation:oIn .3s ease ${.1+i*.07}s forwards"><span style="color:var(--grn-deep);font:600 11px/1.5 var(--disp);flex-shrink:0">0${i+1}</span><p style="font:300 14px/1.55 var(--body);color:var(--ink2)">${t}</p></div>`).join('')}
-</div>
-<div class="p" style="padding:32px 30px">${cn}
-  <div class="lb">Begin Diagnostic</div>
-  <div style="display:flex;flex-direction:column;gap:10px">
-    <input id="i-n" class="inp" placeholder="Your name">
-    <input id="i-e" class="inp" type="email" placeholder="Best email for your report">
-    <input id="i-s" class="inp" placeholder="LinkedIn or website (optional)">
-    <select id="i-r" class="inp" style="color:var(--ink4)">
-      <option value="" disabled selected>Current monthly revenue</option>
-      <option value="under-20k">Under $20K / month</option>
-      <option value="20-40k">$20K – $40K / month</option>
-      <option value="40-60k">$40K – $60K / month</option>
-      <option value="60-80k">$60K – $80K / month</option>
-      <option value="80-150k">$80K – $150K / month</option>
-      <option value="150k+">$150K+ / month</option>
-    </select>
-    <select id="i-h" class="inp" style="color:var(--ink4)">
-      <option value="" disabled selected>Hours you work per week</option>
-      <option value="35">Under 40 hours / week</option>
-      <option value="45">40 – 50 hours / week</option>
-      <option value="55">50 – 60 hours / week</option>
-      <option value="65">60+ hours / week</option>
-    </select>
-    <select id="i-d" class="inp" style="color:var(--ink4)">
-      <option value="" disabled selected>Share on calls + delivery</option>
-      <option value="0.2">Under 25% on calls and delivery</option>
-      <option value="0.4">25% – 50% on calls and delivery</option>
-      <option value="0.6">50% – 75% on calls and delivery</option>
-      <option value="0.85">Over 75% on calls and delivery</option>
-    </select>
-    <button id="btn-go" class="btn" disabled onclick="startQ()">RUN DIAGNOSTIC</button>
-  </div>
-</div>
-<div style="text-align:center;margin-top:20px;display:flex;flex-direction:column;gap:9px;align-items:center">
-  <div style="font:600 9.5px/1.5 var(--mono);color:var(--gold);letter-spacing:2.6px">COMPLIMENTARY · RESULTS ON SCREEN INSTANTLY</div>
-  <div style="font:400 9.5px/1.5 var(--mono);color:var(--ink4);letter-spacing:2.2px">TAKES 3 MINUTES · PRIVATE &amp; CONFIDENTIAL</div>
-</div>
-</div>`;
-const v=()=>{const g=id=>document.getElementById(id).value;document.getElementById('btn-go').disabled=!(g('i-n')&&g('i-e')&&g('i-r')&&g('i-h')&&g('i-d'))};
-['i-n','i-e'].forEach(id=>document.getElementById(id).addEventListener('input',v));
-['i-r','i-h','i-d'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{document.getElementById(id).style.color='var(--ink)';v()}))
-}
+const el=document.getElementById('s-intro');show('s-intro');
+el.innerHTML=`<h1 class="h1">Your business isn't stuck everywhere. It's stuck in one place.</h1>
+<p class="tx" style="margin:18px 0 24px">Answer 10 questions and see the first place to look, from first lead to renewal.</p>
+<button class="btn go" onclick="startQ()">Find where I'm stuck</button>
+<p class="sm" style="margin-top:12px;text-align:center">Free. 3 minutes. No email needed to start.</p>
+<div class="blk"><h2 class="h2">Every business is two chains</h2>
+<p class="tx" style="margin-top:12px">One weak link holds back everything after it. Fix a different link and little changes.</p>${chains()}</div>
+<div class="blk"><h2 class="h2" style="margin-bottom:16px">What you'll see</h2>
+<ul class="facts"><li><b>Where to look first,</b> marked on both chains</li><li><b>What it may be costing you</b> each month, estimated from your answers</li><li><b>What to fix first,</b> and what can wait</li></ul></div>
+<div class="blk"><h2 class="h2">Who this is for</h2>
+<p class="tx" style="margin-top:12px">Founders who sell a high-ticket offer on sales calls and want to reach steady $100K months.</p>
+<p class="tx" style="margin-top:12px">I'm Nathan Armada, founder of Creator Empire. I find what's holding a business back, then build the fix with you.</p>
+<button class="btn go" style="margin-top:24px" onclick="startQ()">Find where I'm stuck</button></div>`}
 
 /* ═══ QUIZ ═══ */
 function startQ(){
-uD={name:document.getElementById('i-n').value,email:document.getElementById('i-e').value,social:document.getElementById('i-s').value.trim(),rev:document.getElementById('i-r').value,hrs:+document.getElementById('i-h').value,del:+document.getElementById('i-d').value};
-if(typeof gtag!=='undefined')gtag('event','quiz_started',{event_category:'engagement',revenue_tier:uD.rev});
-ans=[];cQ=0;document.getElementById('s-intro').style.display='none';
-document.getElementById('s-quiz').style.display='block';renderQ()}
-
+if(typeof gtag!=='undefined')gtag('event','quiz_started',{event_category:'engagement'});
+ans=[];cQ=0;show('s-quiz');renderQ()}
 function renderQ(){
-const q=Q[cQ],camp=C[q.c];
-let segs='';for(let i=0;i<Q.length;i++)segs+=`<div class="qp-s ${i<cQ?'dn':i===cQ?'nw':''}"></div>`;
-window.scrollTo({top:0,behavior:'smooth'});
-document.getElementById('s-quiz').innerHTML=`<div class="qc" id="qc">
-<div class="qp">${segs}</div>
-<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
-  <div class="lb" style="margin:0">${camp.name}</div>
-  <div style="font:500 9.5px/1 var(--mono);color:var(--ink4);letter-spacing:1px">${String(cQ+1).padStart(2,'0')} / ${Q.length}</div>
-</div>
-<h2 style="font:400 25px/1.28 var(--serif);letter-spacing:-.2px;margin-bottom:28px;color:var(--ink)">${q.q}</h2>
-<div style="display:flex;flex-direction:column;gap:8px">
-${q.o.map((o,i)=>`<div class="or"><div class="opt" onclick="pick(${i})"><p style="font-size:14px;color:var(--ink2);font-weight:300;line-height:1.55">${o.t}</p></div></div>`).join('')}
-</div></div>`}
-
+const q=Q[cQ],el=document.getElementById('s-quiz'),was=ans[cQ];
+window.scrollTo(0,0);
+el.innerHTML=`<div class="qc" id="qc">
+<div class="qtop"><button class="back" onclick="goBack()">Back</button><span class="sm">Question ${cQ+1} of ${Q.length}</span></div>
+<div class="qp" style="margin-bottom:28px" aria-hidden="true">${Q.map((_,i)=>`<div class="qp-s ${i<cQ?'dn':i===cQ?'nw':''}" style="height:4px;max-width:none"></div>`).join('')}</div>
+<h2 class="h2" tabindex="-1" style="margin-bottom:24px">${q.q}</h2>
+<div style="display:flex;flex-direction:column;gap:10px">${q.o.map((o,i)=>`<button class="opt${was&&was.oi===i?' was':''}" onclick="pick(${i})">${o.t}</button>`).join('')}</div></div>`;
+focusHead(el)}
+function goBack(){if(document.querySelector('.opt.sel'))return;if(cQ>0){cQ--;renderQ()}else showIntro()}
 function pick(i){
 if(document.querySelector('.opt.sel'))return;
-const score=Q[cQ].o[i].s;
-ans.push({qi:cQ,oi:i,s:score});
-document.querySelectorAll('.opt').forEach((el,idx)=>{if(idx===i)el.classList.add('sel');else el.classList.add('dim')});
+const score=Q[cQ].o[i].s;ans[cQ]={qi:cQ,oi:i,s:score};
+document.querySelectorAll('.opt').forEach((el,idx)=>el.classList.add(idx===i?'sel':'dim'));
 if(typeof gtag!=='undefined')gtag('event','question_answered',{event_category:'quiz',question_index:cQ,answer_score:score});
-setTimeout(()=>{document.getElementById('qc').classList.add('out');
-setTimeout(()=>{if(cQ<Q.length-1){cQ++;renderQ()}else showResults()},300)},450)}
+setTimeout(()=>{if(cQ<Q.length-1){cQ++;renderQ()}else showNumbers()},260)}
+
+/* ═══ NUMBERS — asked after the questions, once there is something to show for it ═══ */
+const F=[
+["rev","Monthly revenue",[["under-20k","Under $20K"],["20-40k","$20K – $40K"],["40-60k","$40K – $60K"],["60-80k","$60K – $80K"],["80-150k","$80K – $150K"],["150k+","$150K+"]]],
+["calls","Booked sales calls a month",[["10","Under 15"],["22","15 – 30"],["45","30 – 60"],["75","60+"]]],
+["price","Price of your main offer",[["2000","Under $3K"],["4000","$3K – $5K"],["7500","$5K – $10K"],["15000","$10K – $25K"],["25000","$25K+"]]],
+["close","Of the people who show up, how many buy?",[["0.15","Fewer than 2 in 10"],["0.27","2 or 3 in 10"],["0.4","4 or more in 10"],["0","I don't know"]]],
+["hrs","Hours you work a week",[["35","Under 40"],["45","40 – 50"],["55","50 – 60"],["65","60+"]]]];
+function showNumbers(){
+const el=document.getElementById('s-quiz');window.scrollTo(0,0);
+el.innerHTML=`<div class="qc"><div class="qtop"><button class="back" onclick="cQ=Q.length-1;renderQ()">Back</button><span class="sm">Last step</span></div>
+<h2 class="h2" tabindex="-1">Your results are ready. Add your numbers to estimate the cost.</h2>
+<p class="tx" style="margin-top:12px">Ballpark is fine.</p>
+<form id="nf" novalidate>${F.map(([k,l,o])=>`<div class="fld"><label for="f-${k}">${l}</label><select class="inp" id="f-${k}"><option value="">Choose one</option>${o.map(([v,t])=>`<option value="${v}"${uD.raw&&uD.raw[k]===v?' selected':''}>${t}</option>`).join('')}</select></div>`).join('')}
+<div class="fld"><label for="f-name">First name</label><input class="inp" id="f-name" autocomplete="given-name" value="${esc(uD.name||'')}"></div>
+<div class="fld"><label for="f-email">Email</label><input class="inp" id="f-email" type="email" inputmode="email" autocomplete="email" value="${esc(uD.email||'')}"></div>
+<p class="err" id="nerr" role="alert"></p>
+<button class="btn go" style="margin-top:22px" type="submit">Show my results</button>
+<p class="sm" style="margin-top:12px">Results show right away. You'll also get six short emails over the next week. Unsubscribe anytime.</p></form></div>`;
+document.getElementById('nf').addEventListener('input',()=>document.getElementById('nerr').classList.remove('v'));
+document.getElementById('nf').addEventListener('submit',e=>{e.preventDefault();
+const g=k=>document.getElementById('f-'+k).value.trim(),er=document.getElementById('nerr');
+const miss=F.find(([k])=>!g(k));let bad=miss?['f-'+miss[0],`Choose an answer for "${miss[1]}"`]:!g('name')?['f-name','Add your first name']:!/^\S+@\S+\.\S+$/.test(g('email'))?['f-email','Check your email address. It should look like name@company.com']:null;
+if(bad){er.textContent=bad[1];er.classList.add('v');document.getElementById(bad[0]).focus();return}
+uD={name:g('name'),email:g('email'),rev:g('rev'),hrs:+g('hrs'),calls:+g('calls'),price:+g('price'),close:+g('close'),raw:Object.fromEntries(F.map(([k])=>[k,g(k)]))};
+showResults()});
+focusHead(el)}
 
 /* ═══ CONFIGURATION — no secrets live in the browser anymore.
    Airtable + Kit credentials now live server-side in /api/submit (Vercel env vars). ═══ */
@@ -641,161 +681,76 @@ function getCalendlyUrl(name,email,score,leak,kind){
   return `${base}?${params.toString()}`
 }
 
-/* ═══ RESULTS (logic unchanged) ═══ */
+/* ═══ ESTIMATES — from the visitor's ranges, always labeled as estimates ═══
+   Calls: extra sales = booked calls × close rate × (next show rate − show rate now), capped by what their revenue supports.
+   Time: hours on hand-off work priced between half and all of revenue per hour, minus $35/hr to hand it off. ═══ */
+const RM={"under-20k":15000,"20-40k":30000,"40-60k":50000,"60-80k":70000,"80-150k":110000,"150k+":150000};
+const AH={10:35,30:25,60:15,95:5},SR={30:[.45,.65],70:[.65,.8]};
+function estimate(){
+const r=(x,n)=>Math.max(0,Math.round(x/n)*n),Rm=RM[uD.rev]||40000,H=uD.hrs||50;
+const A=Math.min(AH[ans[Q.findIndex(q=>q.k==='admin')].s],H),revHr=Rm/(H*4.3);
+const o={A,lo:r(A*Math.max(0,.5*revHr-35)*4.3,100),hi:r(A*Math.max(0,revHr-35)*4.3,100),calls:0};
+const sr=SR[ans[2].s];
+if(sr&&uD.close)o.calls=r(Math.min(uD.calls*uD.close*(sr[1]-sr[0])*uD.price,Rm*(sr[1]/sr[0]-1)),100),o.sr=sr;
+return o}
+
+/* ═══ RESULTS ═══ */
+let sentFor='';
 function showResults(){
-document.getElementById('s-quiz').style.display='none';
-window.scrollTo({top:0,behavior:'smooth'});
-const el=document.getElementById('s-results');el.style.display='block';
+const el=document.getElementById('s-results');show('s-results');
 const cs={},cc={};ans.forEach(a=>{const q=Q[a.qi];cs[q.c]=(cs[q.c]||0)+a.s;cc[q.c]=(cc[q.c]||0)+1});
 const fs={};Object.keys(cs).forEach(k=>{fs[k]=Math.round(cs[k]/cc[k])});
 const ov=Math.round(Object.values(fs).reduce((a,b)=>a+b,0)/Object.keys(fs).length);
-const ph=gP(ov),sorted=Object.entries(fs).sort((a,b)=>a[1]-b[1]),w=sorted[0],s2=sorted[1],bm=BM[uD.rev]||BM["40-60k"];
-const phaseTag=ph.l.toLowerCase().replace(' ','-');
-const primaryLeak=C[w[0]].name;
-const secondaryLeak=s2?C[s2[0]].name:'N/A';
-/* Estimated leak: admin/ops hours priced between half and all of revenue per founder hour, minus a $35/hr replacement cost. An estimate, labeled as one. */
-const RM={"under-20k":15000,"20-40k":30000,"40-60k":50000,"60-80k":70000,"80-150k":110000,"150k+":150000};
-const AH={10:35,30:25,60:15,95:5};
-const adminAns=ans.find(a=>Q[a.qi].k==='admin');
-const H=uD.hrs||50,Dsh=uD.del||0.6,Rm=RM[uD.rev]||40000;
-const A=Math.min(adminAns?AH[adminAns.s]||20:20,H);
-const revHr=Rm/(H*4.3);
-const r100=x=>Math.max(0,Math.round(x/100)*100);
-const leakLo=r100(A*Math.max(0,0.5*revHr-35)*4.3),leakHi=r100(A*Math.max(0,revHr-35)*4.3);
-const delHrs=Math.round(H*Dsh);
-const fmt=n=>'$'+n.toLocaleString('en-US');
+const ph=gP(ov),sorted=Object.entries(fs).sort((a,b)=>a[1]-b[1]),w=sorted[0],s2=sorted[1];
+const primaryLeak=C[w[0]].name,secondaryLeak=C[s2[0]].name,strong=w[1]>65;
+const sc={};QN.forEach((n,i)=>{if(n)sc[n]=ans[i].s});
+const hit=strong?null:QN.map((n,i)=>n&&Q[i].c===w[0]?[n,ans[i].s]:null).filter(Boolean).sort((a,b)=>a[1]-b[1]).map(x=>x[0])[0]||null;
+const e=estimate(),fmt=n=>'$'+n.toLocaleString('en-US'),early=uD.rev==='under-20k';
 
+const key=JSON.stringify([uD,ans]);
+if(key!==sentFor){sentFor=key;
 if(typeof gtag!=='undefined'){
   gtag('event','quiz_completed',{event_category:'conversion',overall_score:ov,phase:ph.l,primary_leak:primaryLeak,revenue_tier:uD.rev});
   gtag('event','generate_lead',{event_category:'conversion',value:ov});
-  gtag('event','leak_estimated',{event_category:'conversion',leak_low:leakLo,leak_high:leakHi,delivery_hours:delHrs});
-}
+  gtag('event','leak_estimated',{event_category:'conversion',leak_low:e.lo,leak_high:e.hi,sales_leak:e.calls})}
+const lab=k=>(F.find(f=>f[0]===k)[2].find(o=>o[0]===uD.raw[k])||[])[1];
+const at={'Name':uD.name,'Email':uD.email,'Revenue Tier':uD.rev,'Overall Score':ov,'Phase':ph.l,'Primary Leak':primaryLeak,'Secondary Leak':secondaryLeak,'Content Ops':fs.content||0,'Revenue Ops':fs.revenue||0,'Audience':fs.audience||0,'Team':fs.team||0,'Intelligence':fs.intelligence||0,'CEO Rhythm':fs.ceo||0,'Date Taken':new Date().toISOString(),'Source':document.referrer||'direct','Status':'New',
+'Assessment Notes':`Look first: ${hit||(strong?'no weak link':'not enough numbers')}. Booked calls/mo: ${lab('calls')}. Show up: ${Q[2].o[ans[2].oi].t}. Close: ${lab('close')}. Price: ${lab('price')}. Hours/wk: ${lab('hrs')}. Est. lost sales/mo: ${e.calls?fmt(e.calls):'n/a'}. Est. time leak/mo: ${fmt(e.lo)}-${fmt(e.hi)}.`};
+const src=getSource();if(src.channel)at['Channel']=src.channel;if(src.campaign||src.medium)at['Campaign']=[src.campaign,src.medium].filter(Boolean).join(' / ');if(src.ref)at['Source']=src.ref;
+const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-'),tags=[ph.l.toLowerCase().replace(' ','-'),`rev-${uD.rev}`,`leak-${w[0]}`];
+if(src.channel)tags.push('src-'+slug(src.channel));if(src.campaign)tags.push('camp-'+slug(src.campaign));
+submitLead(at,uD.email,uD.name,tags)}
 
-const atPayload={'Name':uD.name,'Email':uD.email,'Revenue Tier':uD.rev,'Overall Score':ov,'Phase':ph.l,'Primary Leak':primaryLeak,'Secondary Leak':secondaryLeak,'Content Ops':fs.content||0,'Revenue Ops':fs.revenue||0,'Audience':fs.audience||0,'Team':fs.team||0,'Intelligence':fs.intelligence||0,'CEO Rhythm':fs.ceo||0,'Date Taken':new Date().toISOString(),'Source':document.referrer||'direct','Status':'New'};
-if(uD.social)atPayload['Social']=uD.social;
-const src=getSource();if(src.channel)atPayload['Channel']=src.channel;if(src.campaign||src.medium)atPayload['Campaign']=[src.campaign,src.medium].filter(Boolean).join(' / ');if(src.ref)atPayload['Source']=src.ref;
-const tagList=[phaseTag,`rev-${uD.rev}`,`leak-${w[0]}`];if(src.channel)tagList.push(`src-${src.channel.toLowerCase().replace(/[^a-z0-9]+/g,'-')}`);if(src.campaign)tagList.push(`camp-${src.campaign.toLowerCase().replace(/[^a-z0-9]+/g,'-')}`);
-submitLead(atPayload,uD.email,uD.name,tagList);
+const calUrl=esc(getCalendlyUrl(uD.name,uD.email,ov,primaryLeak,'discovery')),diagUrl=esc(getCalendlyUrl(uD.name,uD.email,ov,primaryLeak,'diagnostic'));
+const ev=(n,pl)=>`onclick="if(typeof gtag!=='undefined')gtag('event','${n}',{event_category:'conversion',overall_score:${ov},placement:'${pl}'})"`;
+const call=pl=>`<a class="btn go" href="${calUrl}" target="_blank" rel="noopener" ${ev('discovery_call_clicked',pl)}>Book a free 20-minute call</a>`;
+const costs=[
+e.calls?`<div class="cost"><h3 class="h3">Calls that don't show</h3><strong>About ${fmt(e.calls)} a month</strong><p class="sm">In sales, before costs. That's the difference if about ${Math.round(e.sr[1]*100)}% showed up instead of ${Math.round(e.sr[0]*100)}%, at the same close rate.</p></div>`:'',
+e.hi?`<div class="cost"><h3 class="h3">Your time</h3><strong>${e.lo?fmt(e.lo)+' to '+fmt(e.hi):'Up to '+fmt(e.hi)} a month</strong><p class="sm">About ${e.A} hours a week on work you could hand off, compared with about $35 an hour for someone else to do it.</p></div>`:''].join('');
+const untracked=ans[2].s===10||(SR[ans[2].s]&&!uD.close);
 
-const calUrl=getCalendlyUrl(uD.name,uD.email,ov,primaryLeak,'discovery');
-const diagUrl=getCalendlyUrl(uD.name,uD.email,ov,primaryLeak,'diagnostic');
-const sz=192,sw=2.5,r=(sz-sw*2)/2,ci=2*Math.PI*r,ab=ov>=bm.a;
-
-el.innerHTML=`
-<div class="rv" data-s="1" style="text-align:center;margin-bottom:10px">
-  <div class="cls-stamp">CLASSIFIED REPORT · ${new Date().toISOString().split('T')[0]}</div>
-</div>
-<div class="rv" data-s="1" style="text-align:center;margin-bottom:28px">
-  <p style="font:300 15px/1 var(--body);color:var(--ink3);margin:10px 0 22px">${uD.name}, here is your operational intelligence.</p>
-  <div class="lb" style="text-align:center">Empire Operating Score</div>
-  <div style="position:relative;width:${sz}px;height:${sz}px;margin:0 auto">
-    <svg width="${sz}" height="${sz}" style="transform:rotate(-90deg)">
-      <circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="var(--line)" stroke-width="${sw}"/>
-      <circle id="sr" cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="${ph.c}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${ci}" stroke-dashoffset="${ci}" class="srf"/>
-    </svg>
-    <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
-      <span id="sn" style="font:400 64px/1 var(--serif);color:${ph.c}">0</span>
-      <div style="width:22px;height:1px;background:var(--line);margin:8px 0 6px"></div>
-      <span style="font:500 9.5px/1 var(--mono);letter-spacing:2.5px;color:var(--ink4)">OF 100</span>
-    </div>
-  </div>
-  <div style="margin-top:18px"><span style="display:inline-block;padding:7px 22px;border:1.5px solid ${ph.c};border-radius:2px;font:700 10.5px/1.4 var(--disp);letter-spacing:3.5px;color:${ph.c}">${ph.l}</span></div>
-  <p style="max-width:410px;margin:18px auto 0;font-size:14px;line-height:1.65;color:var(--ink3);font-weight:300">${ph.d}</p>
-  <a href="${calUrl}" target="_blank" class="early-cta" onclick="if(typeof gtag!=='undefined')gtag('event','discovery_call_clicked',{event_category:'conversion',overall_score:${ov},placement:'top'})">Talk through your results <span>→</span></a>
-</div>
-
-<div class="rv" data-s="2"><div class="sep"><div class="l"></div><div class="d"></div><div class="l"></div></div></div>
-
-<div class="rv" data-s="2"><div class="p p-r" style="margin-bottom:20px;padding:28px">${cn}
-  <div class="lb lb-r">Estimated Monthly Time Leak</div>
-  <p style="font:400 clamp(32px,8.5vw,42px)/1.1 var(--serif);color:var(--red);margin-bottom:14px">${fmt(leakLo)} – ${fmt(leakHi)}<span style="font:400 13px/1 var(--body);color:var(--ink3)"> / month</span></p>
-  <p style="font-size:14px;line-height:1.7;color:var(--ink2);font-weight:300;margin-bottom:10px">That's the ~${A} hours a week you spend on admin, follow-ups, and fixing problems, priced between your take-home rate and your revenue per hour (~${fmt(Math.round(revHr))}). It's an estimate from your answers. The Empire Diagnostic calculates the exact number, and if it finds less than $5,000 a month, your fee is refunded.</p>
-  <p style="font-size:14px;line-height:1.7;color:var(--ink2);font-weight:300"><span style="font-weight:600;color:var(--ink)">Your calendar ceiling:</span> you spend about ${delHrs} hours a week on sales calls and delivery yourself. If that's your constraint, the business can't grow past those hours until they run without you.</p>
-</div></div>
-
-<div class="rv" data-s="2"><div class="p" style="margin-bottom:20px">${cn}
-  <div class="lb">Where You Stand</div>
-  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
-    <div style="display:flex;gap:28px">
-      ${[{l:"TIER REFERENCE",v:bm.a,c:"var(--amb)"},{l:"SCALABLE BUSINESS",v:bm.t,c:"var(--grn)"},{l:"YOU",v:ov,c:ph.c}].map(b=>`<div><p style="font:600 9.5px/1 var(--mono);letter-spacing:2px;color:var(--ink4);margin-bottom:6px">${b.l}</p><p style="font:400 34px/1 var(--serif);color:${b.c}">${b.v}</p></div>`).join('')}
-    </div>
-    <div style="font:700 10px/1 var(--disp);color:${ab?'var(--grn-deep)':'var(--red)'};align-self:center;letter-spacing:1px">${ab?'▲ '+(ov-bm.a)+' ABOVE REFERENCE':'▼ '+(bm.a-ov)+' BELOW REFERENCE'}</div>
-  </div>
-  <p style="font:400 10px/1.6 var(--mono);letter-spacing:.5px;color:var(--ink4);margin-top:14px">Reference points are Empire targets for your revenue tier, not survey averages.</p>
-</div></div>
-
-<div class="rv" data-s="3"><div class="lb">Sector-by-Sector Breakdown</div>
-<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:4px">
-${sorted.map(([k,sc],i)=>{const cm=C[k],iw=i===0,cl=gC(sc);return`<div class="cr" style="transition-delay:${i*80}ms"><div class="p ${iw?'p-r':''}" style="padding:17px 19px">${cn}
-  <div style="display:flex;align-items:center;justify-content:space-between;gap:11px;flex-wrap:wrap">
-    <div style="flex:1 1 140px"><p style="font-size:15px;font-weight:500;color:var(--ink)">${cm.name}</p>${iw?'<p style="font:700 9.5px/1 var(--mono);letter-spacing:2.5px;color:var(--red);margin-top:5px">⚠ LIKELY CONSTRAINT</p>':''}</div>
-    <div style="display:flex;align-items:center;gap:13px">
-      <div style="width:64px;height:3px;background:var(--line);overflow:hidden;border-radius:2px"><div class="bf" data-w="${sc}" style="height:100%;background:${cl};border-radius:2px;transition-delay:${400+i*120}ms"></div></div>
-      <span style="font:600 19px/1 var(--disp);color:${cl};min-width:30px;text-align:right">${sc}</span>
-      <span style="font:700 9.5px/1 var(--mono);letter-spacing:1.5px;color:${cl};min-width:56px">${gL(sc)}</span>
-    </div>
-  </div>
-</div></div>`}).join('')}
-</div></div>
-
-<div class="rv" data-s="4"><div class="sep"><div class="l"></div><div class="d"></div><div class="l"></div></div></div>
-
-<div class="rv" data-s="4"><div class="p p-r" style="padding:28px">${cn}
-  <div class="lb lb-r">Where You're Likely Stuck</div>
-  <p style="font:400 26px/1.2 var(--serif);margin-bottom:15px;color:var(--ink)"><span style="font-style:italic;color:var(--red)">${C[w[0]].name}</span> is the first place to look.</p>
-  <p style="font-size:14px;line-height:1.75;color:var(--ink2);font-weight:300;margin-bottom:8px">Right now you're running the <span style="color:var(--red);font-weight:600">${C[w[0]].broken}</span> — ${C[w[0]].brokenDesc}.<br>The fix: shift to the <span style="color:var(--grn-deep);font-weight:600">${C[w[0]].correct}</span> — ${C[w[0]].correctDesc}.</p>
-  ${s2&&s2[1]<=50?`<p style="font-size:14px;line-height:1.75;color:var(--ink2);font-weight:300">Likely second constraint: <span style="color:var(--amb);font-weight:600">${C[s2[0]].name}</span> scoring ${s2[1]}/100.</p>`:''}
-</div></div>
-
-<div class="rv" data-s="5"><div class="p p-g" style="padding:26px 28px;margin-top:22px">${cn}
-  <div class="lb lb-g">Score Potential</div>
-  <p style="font-size:15px;line-height:1.75;color:var(--ink2);font-weight:300">Fix <span style="font-weight:600">${C[w[0]].name}</span>${s2&&s2[1]<=50?' and '+C[s2[0]].name:''} and your score has room to move from <span style="color:${ph.c};font-family:var(--disp);font-weight:700">${ov}</span> toward <span style="color:var(--grn-deep);font-family:var(--disp);font-weight:700">${Math.min(ov+25,95)}</span>. The Empire Diagnostic confirms the real constraint with your numbers and puts a dollar figure on it.</p>
-</div></div>
-
-<div class="rv" data-s="5"><div class="sep"><div class="l"></div><div class="d"></div><div class="l"></div></div></div>
-
-<div class="rv" data-s="6"><div class="p" style="padding:44px 30px;text-align:center">${cn}
-  <div class="lb" style="text-align:center">Next Step</div>
-  <p style="font:400 30px/1.1 var(--serif);margin-bottom:12px;color:var(--ink)">Talk through <span style="font-style:italic">your results.</span></p>
-  <p style="font-size:14px;color:var(--ink3);font-weight:300;line-height:1.7;max-width:370px;margin:0 auto 28px">20-minute discovery call. We'll walk through your score, look at where you're likely stuck, and see if I can help.</p>
-  <a href="${calUrl}" target="_blank" class="btn" style="display:block;width:100%;padding:20px 12px;text-decoration:none;font-size:clamp(9px,2.7vw,10.5px);letter-spacing:2.6px;white-space:nowrap" onclick="if(typeof gtag!=='undefined')gtag('event','discovery_call_clicked',{event_category:'conversion',overall_score:${ov}})">BOOK YOUR DISCOVERY CALL</a>
-  <p style="font:600 10px/1.6 var(--mono);color:var(--gold);margin-top:20px;letter-spacing:2px">FREE · 20 MIN · NO OBLIGATION</p>
-  <div style="margin:30px auto 0;padding-top:26px;border-top:1px solid var(--line);max-width:370px">
-    <div class="lb" style="text-align:center;margin-bottom:22px">How We Work Together</div>
-    <div class="ladder">
-      <div class="step">
-        <div class="step-n">01</div>
-        <div>
-          <div class="step-h">Empire Diagnostic <span>· $1,497</span></div>
-          <div class="step-tag">Where every engagement starts</div>
-          <p>75 minutes live on your real numbers. We check everything from first lead to renewal, find your top two constraints, price each leak, and send you a written Empire Action Map within 48 hours.</p>
-          <p class="step-note">Leak Guarantee: if we don't find at least $5,000 a month in recoverable profit, your $1,497 is refunded in full.</p>
-        </div>
-      </div>
-      <a href="${diagUrl}" target="_blank" class="btn btn-w" style="display:block;width:100%;padding:17px 12px;margin:2px 0 26px;text-align:center;text-decoration:none;font-size:clamp(9px,2.6vw,10px);letter-spacing:2.4px;white-space:nowrap" onclick="if(typeof gtag!=='undefined')gtag('event','diagnostic_session_clicked',{event_category:'conversion',overall_score:${ov}})">BOOK THE $1,497 DIAGNOSTIC</a>
-      <div class="step">
-        <div class="step-n">02</div>
-        <div>
-          <div class="step-h">Empire Implementation Program <span>· $7,497</span></div>
-          <div class="step-tag">Built from your Action Map</div>
-          <p>We design and build the fixes for your top two constraints, including 2–3 AI agents matched to them: lead follow-up, new client onboarding, call recaps, or a Monday numbers brief. They draft. You approve everything. Three working sessions over 4–6 weeks, 30 days of direct support, and a Day 45 reassessment against your Day 1 baseline.</p>
-          <p class="step-note">Your $1,497 is credited in full if you continue within 14 days.</p>
-          <p style="margin-top:10px;font-size:12.5px;color:var(--ink3)">After Day 45, optional Agent Care ($997/mo): a Leak Log every Monday and a monthly check on where your next constraint is.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-  <p style="font:400 clamp(8.5px,2.6vw,10px)/1.4 var(--mono);color:var(--ink4);margin-top:12px;letter-spacing:.4px;overflow-wrap:anywhere">armada@creatorempirediagnostic.com</p>
-</div></div>`;
-
-setTimeout(()=>{
-document.getElementById('sr').style.strokeDashoffset=ci-(ov/100)*ci;
-let c=0;const step=ov/70;const t=setInterval(()=>{c+=step;if(c>=ov){c=ov;clearInterval(t)}document.getElementById('sn').textContent=Math.round(c)},16)},450);
-for(let s=1;s<=6;s++)setTimeout(()=>{
-document.querySelectorAll(`.rv[data-s="${s}"]`).forEach(e=>e.classList.add('v'));
-if(s===3){setTimeout(()=>document.querySelectorAll('.cr').forEach(e=>e.classList.add('v')),80);
-setTimeout(()=>document.querySelectorAll('.bf').forEach(e=>{e.style.width=e.dataset.w+'%'}),350)}
-},s*300)}
+el.innerHTML=`<p class="tx" style="margin-bottom:10px">${esc(uD.name)}, here's where to look first.</p>
+<h1 class="h1" tabindex="-1">${strong?'Nothing here looks badly stuck.':HEAD[w[0]]}</h1>
+<p class="tx" style="margin-top:16px">${strong?`Your answers are strong across the board. ${primaryLeak} scored lowest, so start there.`:FIX[w[0]]}</p>
+${chains(sc,hit)}
+<div class="key"><span><i style="border-color:var(--red)"></i>Weak</span><span><i style="border-color:var(--amb)"></i>Shaky</span><span><i style="border-color:var(--grn)"></i>Strong</span><span><i style="border-color:var(--ink5);border-style:dashed"></i>Not asked here</span></div>
+<div style="margin-top:28px">${call('top')}<p class="sm" style="margin-top:12px;text-align:center">We'll check if this is the real problem. If I can't help, I'll tell you.</p></div>
+<div class="blk"><h2 class="h2" style="margin-bottom:18px">What it may be costing you</h2>${costs||'<p class="tx">Your answers don\'t point to a clear cost. That\'s a good sign.</p>'}
+${untracked?`<p class="tx" style="margin-top:16px">You don't track your show rate or close rate yet, so I can't estimate lost sales. Start tracking both this week.</p>`:''}
+${costs?'<p class="sm" style="margin-top:14px">These are rough estimates from the ranges you picked. They can overlap, so don\'t add them up.</p>':''}</div>
+<div class="blk"><h2 class="h2">${early?'Start with the free call':'Two ways to go from here'}</h2>
+<p class="tx" style="margin:12px 0 20px">${early?"At this stage, the paid Diagnostic probably isn't worth it for you yet. A free call can still point you to the right first fix.":"Talk it through for free, or get the exact answer from your real numbers."}</p>
+${call('offer')}
+${early?'':`<div class="p" style="margin-top:22px">${cn}<h3 class="h3">Empire Diagnostic, $1,497</h3>
+<p class="tx" style="margin:10px 0">75 minutes on your real numbers. We check both chains, find your top two constraints and price each leak. You get a written plan within 48 hours.</p>
+<p class="tx" style="color:var(--grn-deep);margin-bottom:18px">If we don't find at least $5,000 a month in recoverable profit, you get a full refund. You just send your numbers 24 hours ahead and complete the session.</p>
+<a class="btn btn-w go" href="${diagUrl}" target="_blank" rel="noopener" ${ev('diagnostic_session_clicked','offer')}>Book the Diagnostic</a></div>`}</div>
+<div class="blk">
+${early?'':`<details class="more"><summary>What happens after the Diagnostic?</summary><div><p class="tx">The plan is yours either way. If you want help, the Implementation Program is $7,497. We build the fixes for your top two constraints in three sessions over 4–6 weeks, including 2–3 AI agents that draft while you approve. You get 30 days of support and a Day 45 check against your starting numbers.</p><p class="tx" style="margin-top:12px">Your $1,497 counts toward it if you continue within 14 days. After Day 45, ongoing Agent Care is optional at $997 a month.</p></div></details>`}
+<details class="more"><summary>See your full score: ${ov} out of 100</summary><div>${sorted.map(([k,v])=>`<div class="sys"><span>${C[k].name}</span><b style="color:${v<=40?'#b81f30':v<=65?'#8a5a00':'var(--grn-deep)'}">${v}</b></div>`).join('')}<p class="sm" style="margin-top:12px">${ph.d}</p></div></details></div>
+<p style="margin-top:30px"><button class="back" onclick="show('s-quiz');cQ=Q.length-1;renderQ()">Change my answers</button></p>
+<p class="sm" style="margin-top:14px;overflow-wrap:anywhere">Questions? armada@creatorempirediagnostic.com</p>`;
+focusHead(el)}
 try{if(sessionStorage.getItem('eos_clear')==='1')revealApp(true)}catch(e){}
 </script>
 </body>
