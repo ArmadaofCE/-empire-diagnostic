@@ -43,6 +43,15 @@ h3{font:600 17px/1.4 var(--body);color:var(--ink)}
 .fp .fill{color:var(--grn)}
 .fp.on .fill{clip-path:inset(0)}
 .fp.on .base{opacity:.15}
+/* turnaround: one line, one number */
+.turn{min-height:calc(100vh - 92px);min-height:calc(100svh - 92px);display:flex;flex-direction:column;justify-content:center;cursor:pointer;color:var(--red);transition:opacity .22s var(--ease)}
+.turn.up{color:var(--grn)}.turn.bye{opacity:0}
+.turn p{font-size:19px;color:var(--ink);min-height:29px}
+.turn b{font:400 clamp(64px,19vw,92px)/1.1 var(--serif);letter-spacing:-1px;font-variant-numeric:tabular-nums;transition:color .2s}
+.turn{animation:in .25s var(--ease)}.turn .note{font-size:15px;color:var(--ink3)}
+.plot{width:100%;aspect-ratio:346/220;margin:26px 0 22px}
+.strands{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;transition:opacity .2s}.strands.bye{opacity:0}
+.strands path{fill:none;stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round}
 /* question */
 .top{display:flex;justify-content:space-between;align-items:center;min-height:44px;margin-bottom:10px}
 .back{border:0;background:none;padding:10px 14px 10px 0;font:500 16px/1.4 var(--body);color:var(--ink2);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
@@ -127,14 +136,43 @@ const track=(n,d)=>{if(typeof gtag!=='undefined')gtag('event',n,d)};
 let ans=[],uD={raw:{}},at=0,busy=false,sentFor='';
 function view(html){app.innerHTML=`<div class="view">${html}</div>`;window.scrollTo(0,0);busy=false;const h=app.querySelector('[tabindex="-1"]');if(h)h.focus({preventScroll:true})}
 
-/* ═══ START ═══ one press, one motion (0.55s), then straight to question 1 */
+/* ═══ START ═══ one press, then the turnaround line, then question 1 */
 function start(){
 app.innerHTML=document.getElementById('t-start').innerHTML;busy=false;window.scrollTo(0,0);
 const b=document.getElementById('fp');b.onclick=()=>{if(busy)return;busy=true;b.classList.add('on');if(navigator.vibrate)navigator.vibrate(12);
 track('quiz_started',{event_category:'engagement'});
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-setTimeout(()=>document.getElementById('start').classList.add('bye'),calm?0:560);
-setTimeout(()=>{at=0;ask()},calm?20:760)}}
+calm?setTimeout(()=>{at=0;ask()},20):setTimeout(turnaround,430)}}
+
+/* ═══ TURNAROUND ═══ the 19 ridges of the print become a dollar sign, then unravel into a profit line. Tap to skip. */
+function turnaround(){
+const NS='http://www.w3.org/2000/svg',M=22,pic=document.querySelector('.fp .pic'),r=pic.getBoundingClientRect(),mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+const path=d=>mk('path',{d}),pick=(p,a,b)=>{const L=p.getTotalLength(),o=[];for(let i=0;i<=M;i++){const q=p.getPointAtLength(L*(a+(b-a)*i/M));o.push([q.x,q.y])}return o};
+/* 1. the print, as it sits on screen */
+const k=r.width/112,print=pic.querySelector('path').getAttribute('d').match(/M[^M]+/g).map(d=>pick(path(d),0,1).map(([x,y])=>[r.left+(x-14)*k,r.top+y*k]));
+/* 2. a dollar sign made of three parallel ridges */
+const cx=r.left+r.width/2,cy=r.top+r.height/2,S=path('M38 -30C32 -56 -38 -60 -38 -26C-38 4 38 -6 38 27C38 60 -34 56 -40 30'),sl=S.getTotalLength(),cash=[];
+[-9,0,9].forEach((o,c)=>{for(let g=0;g<5;g++){const a=(g+(g?.07:0))/5,b=(g+(g<4?.93:1))/5,row=[];for(let i=0;i<=M;i++){const t=sl*(a+(b-a)*i/M),q=S.getPointAtLength(t),u=S.getPointAtLength(Math.max(0,t-.5)),v=S.getPointAtLength(Math.min(sl,t+.5)),h=Math.hypot(v.x-u.x,v.y-u.y)||1;row.push([cx+q.x-(v.y-u.y)/h*o,cy+q.y+(v.x-u.x)/h*o])}cash.push(row)}});
+[[-5,-82,-66],[5,-82,-66],[-5,66,82],[5,66,82]].forEach(([x,a,b])=>{const row=[];for(let i=0;i<=M;i++)row.push([cx+x,cy+a+(b-a)*i/M]);cash.push(row)});
+const mid=a=>a[M/2|0],byX=(a,b)=>mid(a)[0]-mid(b)[0];
+/* pair neighbours, so ridges travel short distances */
+const n=print.length,free=cash.slice(),s0=print.slice().sort((a,b)=>Math.hypot(mid(b)[0]-cx,mid(b)[1]-cy)-Math.hypot(mid(a)[0]-cx,mid(a)[1]-cy)),pairs=s0.map(p=>{let bi=0,bd=1e9;free.forEach((c,i)=>{const d=Math.hypot(mid(c)[0]-mid(p)[0],mid(c)[1]-mid(p)[1]);if(d<bd){bd=d;bi=i}});let c=free.splice(bi,1)[0];if(Math.hypot(c[0][0]-p[0][0],c[0][1]-p[0][1])>Math.hypot(c[M][0]-p[0][0],c[M][1]-p[0][1]))c=c.slice().reverse();return [p,c]}).sort((a,b)=>byX(a[1],b[1]));
+const svg=mk('svg',{'aria-hidden':'true',class:'strands'}),el=pairs.map(()=>svg.appendChild(mk('path',{})));document.body.appendChild(svg);
+pic.style.visibility='hidden';document.getElementById('start').classList.add('bye');
+/* 3. the line: seven ridges leak, twelve climb */
+const LEAK=7,A=520,HOLD=260,STEP=64,MOVE=500,END=650,U=A+HOLD,FIN=U+STEP*(n-1)+MOVE;let line=null,box,tn,t0=0,done=false;
+const ez=x=>{x=Math.max(0,Math.min(1,x));return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const lay=()=>{app.innerHTML='<div class="turn"><p id="tw">Profit leaks out.</p><b id="tn">$20,000</b><div class="plot"></div><p class="note">Example of monthly profit</p></div>';box=app.firstChild;tn=document.getElementById('tn');
+const q=app.querySelector('.plot').getBoundingClientRect(),w=q.width/346,h=q.height/220,f=(d,m)=>{const p=path(d);return [...Array(m)].map((_,i)=>pick(p,i/m,(i+1)/m).map(([x,y])=>[q.left+x*w,q.top+y*h]))};
+line=[...f('M6 96C40 92 52 122 78 128S112 168 142 178',LEAK),...f('M142 178C172 188 188 152 212 134S262 108 284 70S322 26 338 12',n-LEAK)]};
+const go=()=>{if(done)return;done=true;removeEventListener('click',go,true);svg.classList.add('bye');if(box)box.classList.add('bye');setTimeout(()=>{svg.remove();at=0;ask()},200)};
+setTimeout(()=>{if(!done)addEventListener('click',go,true)},60);setTimeout(go,FIN+END+900);
+const frame=t=>{if(done)return;t0=t0||t;const e=t-t0;if(e>=U-120&&!line)lay();
+pairs.forEach(([p,c],i)=>{const a=ez((e-i*8)/(A-8*n)),b=line?ez((e-U-i*STEP)/MOVE):0;let d='';for(let m=0;m<=M;m++){let x=p[m][0]+(c[m][0]-p[m][0])*a,y=p[m][1]+(c[m][1]-p[m][1])*a;if(b){x+=(line[i][m][0]-x)*b;y+=(line[i][m][1]-y)*b}d+=(m?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}
+el[i].setAttribute('d',d);el[i].style.stroke=i<LEAK&&b>.25?'#d62b3c':'#067a48'});
+if(line){const z=Math.max(0,Math.min(n,(e-U-MOVE*.6)/STEP)),up=z>LEAK;tn.textContent='$'+(Math.round((up?12000+21000*(z-LEAK)/(n-LEAK):20000-8000*z/LEAK)/100)*100).toLocaleString('en-US');
+if(up&&!box.classList.contains('up')){box.classList.add('up');document.getElementById('tw').textContent='Fix the leak, and it climbs.'}}
+e<FIN+END?requestAnimationFrame(frame):go()};requestAnimationFrame(frame)}
 
 /* ═══ QUESTIONS ═══ one per screen */
 function ask(){
