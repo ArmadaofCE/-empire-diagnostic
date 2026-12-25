@@ -201,7 +201,7 @@ view(`<div class="top"><button class="back" id="bk">Back</button><span class="no
 <form id="nf" novalidate><label for="f-name">First name</label><input id="f-name" autocomplete="given-name" value="${esc(uD.name||'')}">
 <label for="f-email">Email</label><input id="f-email" type="email" inputmode="email" autocomplete="email" value="${esc(uD.email||'')}">
 <p class="err" id="er" role="alert"></p><button class="btn">Show me where I'm stuck</button></form>
-<p class="note" style="margin-top:14px">You'll also get six short emails. Unsubscribe anytime. <a class="pl" href="https://docs.google.com/document/d/1ofM1cxRg7RAj0VKEhjkhm_0-xD7CFv-R504mSrHFyvQ/preview" target="_blank" rel="noopener">Privacy policy</a></p>`);
+<p class="note" style="margin-top:14px">You'll also get six short emails. Unsubscribe anytime. <a class="pl" href="/privacy" target="_blank" rel="noopener">Privacy policy</a></p>`);
 document.getElementById('bk').onclick=()=>{at=TOTAL-1;ask()};
 document.getElementById('nf').onsubmit=e=>{e.preventDefault();
 const n=document.getElementById('f-name'),m=document.getElementById('f-email'),er=document.getElementById('er'),v=m.value.trim();
@@ -313,7 +313,7 @@ ${lost>=1?`<div class="cost"><h3>What no-shows may cost you</h3><b>About ${lost}
 <p class="note" style="margin-top:16px">Want help fixing it after? The Program is $7,497, and your $1,497 counts toward it for 14 days.</p></div></details>`}
 <details><summary>See your six system scores</summary><div><ul class="sys">${Object.entries(fs).map(([k,v])=>`<li><div><span>${N[k]}</span><span>${v}</span></div>${meter(v)}<p class="note">${SYS[k]}. ${RATE(v)}.</p></li>`).join('')}</ul></div></details>
 <details><summary>See your whole business</summary><div><p class="note">Red is weak, yellow is shaky, blue is good, green is strong. Gray wasn't asked. We flag the weak spot in your lowest-scoring system first.</p><div class="two">${CH.map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(([n,p])=>`<li style="--c:${col(sc[n])}">${p}</li>`).join('')}</ul></div>`).join('')}</div></div></details></div>
-<p style="margin-top:22px"><button class="back" id="re">Change my answers</button></p><p class="note"><a class="pl" href="https://docs.google.com/document/d/1ofM1cxRg7RAj0VKEhjkhm_0-xD7CFv-R504mSrHFyvQ/preview" target="_blank" rel="noopener">Privacy policy</a></p>`);
+<p style="margin-top:22px"><button class="back" id="re">Change my answers</button></p><p class="note"><a class="pl" href="/privacy" target="_blank" rel="noopener">Privacy policy</a></p>`);
 document.getElementById('call').onclick=()=>track('discovery_call_clicked',{event_category:'conversion',overall_score:ov});
 const d=document.getElementById('diag');if(d)d.onclick=()=>track('diagnostic_session_clicked',{event_category:'conversion',overall_score:ov});
 document.getElementById('re').onclick=()=>{at=0;ask()}}
